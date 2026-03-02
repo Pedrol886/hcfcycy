@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interface Tática Holográfica</title>
+
+<style>
+body{
+    margin:0;
+    background: radial-gradient(circle at center,#001a1a,#000 70%);
+    font-family:Arial, sans-serif;
+    color:#00ffff;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+h1{
+    margin-top:40px;
+    font-size:1.8em;
+    letter-spacing:3px;
+    text-shadow:0 0 20px #00ffff;
+}
+
+.grid{
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.card{
+    background:rgba(0,255,255,0.05);
+    border:1px solid #00ffff;
+    border-radius:20px;
+    padding:20px;
+    box-shadow:0 0 15px #00ffff55;
+    transition:0.3s;
+}
+
+.card:active{
+    transform:scale(0.97);
+    box-shadow:0 0 25px #00ffff;
+}
+
+button{
+    margin-top:15px;
+    padding:10px 20px;
+    border-radius:20px;
+    border:1px solid #00ffff;
+    background:transparent;
+    color:#00ffff;
+    font-weight:bold;
+}
+
+.overlay{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:radial-gradient(circle,#003333,#000);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    color:#00ffff;
+    font-size:1.5em;
+    text-shadow:0 0 20px #00ffff;
+    animation:fadeIn 0.5s ease-in-out;
+}
+
+.energy{
+    width:200px;
+    height:200px;
+    border-radius:50%;
+    border:3px solid #00ffff;
+    box-shadow:0 0 40px #00ffff;
+    animation:spin 3s linear infinite;
+    margin-bottom:20px;
+}
+
+@keyframes spin{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+.closeBtn{
+    margin-top:30px;
+    padding:10px 20px;
+    border-radius:20px;
+    border:1px solid #00ffff;
+    background:transparent;
+    color:#00ffff;
+}
+</style>
+</head>
+
+<body>
+
+<h1>INTERFACE TÁTICA HOLOGRÁFICA</h1>
+
+<div class="grid">
+    <div class="card">
+        <h2>Expansão de Domínio</h2>
+        <p>Campo tático total ativado por gesto ritual.</p>
+        <button onclick="activateDomain()">Ativar</button>
+    </div>
+
+    <div class="card">
+        <h2>Energia Amaldiçoada</h2>
+        <p>Canalização concentrada nas mãos.</p>
+        <button onclick="alert('Energia Amaldiçoada Ativada')">Ativar</button>
+    </div>
+
+    <div class="card">
+        <h2>Técnica das Sombras</h2>
+        <p>Projeção energética baseada em selos manuais.</p>
+        <button onclick="alert('Técnica das Sombras Ativada')">Ativar</button>
+    </div>
+</div>
+
+<script>
+function activateDomain(){
+    const overlay = document.createElement("div");
+    overlay.className = "overlay";
+    overlay.innerHTML = `
+        <div class="energy"></div>
+        EXPANSÃO DE DOMÍNIO ATIVADA
+        <button class="closeBtn" onclick="this.parentElement.remove()">Encerrar</button>
+    `;
+    document.body.appendChild(overlay);
+}
+</script>
+
+</body>
+</html>
